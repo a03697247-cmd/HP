@@ -86,12 +86,12 @@
         }
 
         /* ====================================
-           Hero Section (背景画像修正)
+           Hero Section (固定URLのビーチ画像)
            ==================================== */
         .hero {
             position: relative;
-            /* 背景を安定した画像URLに変更 */
-            background: url('https://images.unsplash.com/photo-1516246830206-8d18d45110f0?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            /* 確実に表示される固定の外部ビーチ画像URLに設定 */
+            background: url('https://images.unsplash.com/photo-1510414995405-c16a69324022?fit=crop&w=2000&q=80') center/cover no-repeat;
             color: white;
             padding: 140px 0 100px;
             text-align: center;
@@ -115,6 +115,9 @@
             font-size: 1.3rem;
             display: inline-block;
             margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            border: 2px solid #fff;
+            letter-spacing: 0.05em;
         }
 
         .hero__title {
@@ -133,6 +136,7 @@
             padding: 1.5rem 4rem;
             border-radius: 12px;
             margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
 
         .price-val {
@@ -147,7 +151,7 @@
         .price-val span { font-size: 1.5rem; color: #fff; font-weight: 700; margin-left: 10px; }
 
         /* ====================================
-           CEO Section (横長・ダミー画像)
+           CEO Section (ダミー画像)
            ==================================== */
         .ceo-section {
             background: white;
@@ -162,7 +166,6 @@
         }
 
         .ceo-visual { width: 320px; flex-shrink: 0; background: #f0f0f0; }
-        /* CEO画像は外部URLのダミー画像に置き換えることで、読み込みを保証します */
         .ceo-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; } 
 
         .ceo-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
@@ -188,7 +191,6 @@
         .plan-table { width: 100%; background: white; border-collapse: collapse; box-shadow: 0 3px 10px rgba(0,0,0,0.05); border-radius: 6px; overflow: hidden; margin-bottom: 4rem; }
         .plan-table th { background: var(--primary-dark); color: white; padding: 1.2rem; text-align: left; width: 25%; font-size: 1rem; }
         .plan-table td { padding: 1.2rem; border-bottom: 1px solid #eee; font-size: 1rem; }
-        .check { color: var(--primary); font-weight: bold; margin-right: 5px; }
         .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
         .members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
         .member-card { background: white; padding: 1.5rem 1rem; border-radius: 4px; border: 1px solid #eee; text-align: center; }
@@ -325,7 +327,7 @@
 
         <div id="cta" class="cta-section">
             <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem;">まずは「対面」でお話ししませんか？</h2>
-            <p>売り込みは致しません。あなたのビジネスにHPが必要かどうか、工学的な視点で診断します。</p>
+            <p style="font-size: 1.1rem;">売り込みは致しません。あなたのビジネスにHPが必要かどうか、工学的な視点で診断します。</p>
             <a href="https://docs.google.com/forms/d/e/xxxxx/viewform" class="cta-btn" target="_blank">無料相談・制作依頼はこちら</a>
         </div>
 
