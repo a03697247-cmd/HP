@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guidetech株式会社 | 大阪大学工学部発 Web制作ベンチャー</title>
+    <meta name="description" content="大阪大学工学部発。5万円で完結する、対面ヒアリング重視の高品質Web制作サービス。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ====================================
+           Core Settings
+           ==================================== */
+        :root {
+            --primary: #0044cc;
+            --primary-dark: #002a80;
+            --accent: #ffd700;
+            --bg-body: #f4f7fa;
+            --text-main: #222;
+            --font-jp: 'Noto Sans JP', sans-serif;
+            --font-en: 'Montserrat', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: var(--font-jp);
+            color: var(--text-main);
+            background: var(--bg-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { width: 100%; height: auto; display: block; object-fit: cover; }
+        ul { list-style: none; }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ====================================
+           Navigation
+           ==================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            padding: 0 5%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-logo {
+            font-family: var(--font-en);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #001a4d;
+        }
+
+        .nav-menu { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-link { color: #333; font-size: 0.9rem; font-weight: 700; }
+        .nav-link:hover { color: var(--primary); }
+
+        .nav-btn {
+            background-color: #1a2342;
+            color: white !important;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ====================================
+           Hero Section (ハワイの背景へ変更)
+           ==================================== */
+        .hero {
+            position: relative;
+            /* ハワイのビーチ画像に変更 */
+            background: url('https://images.unsplash.com/photo-1516246830206-8d18d45110f0?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            color: white;
+            padding: 140px 0 100px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 5, 20, 0.4); /* 透明度を上げて、ハワイの明るい雰囲気を残す */
+        }
+
+        .hero__content { position: relative; z-index: 10; }
+
+        .univ-badge {
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            color: #000;
+            font-weight: 900;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            border: 2px solid #fff;
+            letter-spacing: 0.05em;
+        }
+
+        .hero__title {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .price-box {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .price-val {
+            font-family: var(--font-en);
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--accent);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            letter-spacing: -0.05em;
+        }
+        .price-val span { font-size: 1.5rem; color: #fff; font-weight: 700; margin-left: 10px; }
+
+        /* ====================================
+           CEO Section
+           ==================================== */
+        .ceo-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin: -80px auto 4rem;
+            position: relative;
+            z-index: 20;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .ceo-visual { width: 350px; flex-shrink: 0; background: #f0f0f0; }
+        .ceo-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .ceo-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+
+        .ceo-badge { background: var(--primary); color: white; font-size: 0.7rem; padding: 0.2rem 0.8rem; border-radius: 4px; font-weight: bold; margin-bottom: 0.8rem; align-self: flex-start; }
+        .ceo-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.8rem; }
+        .ceo-name { font-size: 2.2rem; font-weight: 700; line-height: 1; }
+        .ceo-role { font-size: 0.9rem; color: var(--primary); font-weight: bold; }
+        .ceo-univ { font-size: 0.85rem; color: #888; margin-left: auto; font-weight: 500; }
+        .ceo-msg { font-size: 1rem; line-height: 1.8; color: #444; text-align: justify; }
+
+        /* ====================================
+           Flow Chart
+           ==================================== */
+        .flow-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-card {
+            background: white;
+            flex: 1;
+            min-width: 160px;
+            padding: 1.5rem 1rem;
+            border-radius: 8px;
+            border: 2px solid #eee;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .flow-card:not(:last-child)::after {
+            content: '▶';
+            position: absolute;
+            right: -1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        .flow-num {
+            background: var(--primary);
+            color: white;
+            font-family: var(--font-en);
+            font-weight: 800;
+            width: 2.5rem;
+            height: 2.5rem;
+            line-height: 2.5rem;
+            border-radius: 50%;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .flow-title-box {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .flow-desc-box {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Features & Plan */
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 4rem; }
+        .feature-card { background: white; padding: 1.8rem; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); }
+        .section-header { font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--primary-dark); border-left: 6px solid var(--accent); padding-left: 15px; }
+        
+        .plan-table { width: 100%; background: white; border-collapse: collapse; box-shadow: 0 3px 10px rgba(0,0,0,0.05); border-radius: 6px; overflow: hidden; margin-bottom: 4rem; }
+        .plan-table th { background: var(--primary-dark); color: white; padding: 1.2rem; text-align: left; width: 25%; font-size: 1rem; }
+        .plan-table td { padding: 1.2rem; border-bottom: 1px solid #eee; font-size: 1rem; }
+
+        .members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .member-card { background: white; padding: 1.5rem 1rem; border-radius: 4px; border: 1px solid #eee; text-align: center; }
+        .member-img { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 10px; border: 2px solid #eee; object-fit: cover; }
+        .member-name { font-size: 1rem; font-weight: bold; }
+        .member-role { font-size: 0.75rem; color: var(--primary); font-weight: bold; }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-dark), #001a50);
+            color: white; text-align: center; padding: 4rem 2rem; border-radius: 16px; margin-bottom: 3rem;
+        }
+        .cta-btn {
+            display: inline-block; background: var(--accent); color: #000; padding: 1.2rem 4rem; border-radius: 50px; font-weight: 900; font-size: 1.4rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        @media (max-width: 900px) {
+            .navbar .nav-menu { display: none; }
+            .features, .members-grid { grid-template-columns: 1fr; }
+            .ceo-section { flex-direction: column; }
+            .ceo-visual { width: 100%; height: 300px; }
+            .ceo-header { flex-direction: column; gap: 0.5rem; }
+            .price-val { font-size: 3.5rem; }
+            
+            .flow-container { flex-direction: column; gap: 2rem; }
+            .flow-card::after { 
+                content: '▼' !important; 
+                right: 50% !important; 
+                top: auto !important; 
+                bottom: -1.8rem !important;
+                transform: translateX(50%) !important;
+            }
+            .flow-card:last-child::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <span style="font-size:2rem; font-weight:900; line-height:1;">guide<span style="color:#0044cc;">tech</span>.</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:2rem;">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">guidetechとは</a></li>
+                <li><a href="#" class="nav-link">事業内容</a></li>
+                <li><a href="#" class="nav-link">支援実績</a></li>
+                <li><a href="#" class="nav-link">お知らせ</a></li>
+                <li><a href="#" class="nav-link">ブログ</a></li>
+                <li><a href="#members" class="nav-link">社員紹介</a></li>
+            </ul>
+            <a href="#cta" class="nav-btn">お問い合わせはこちら</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero__content">
+            <div class="univ-badge">大阪大学工学部発 ベンチャー企業</div>
+            
+            <h1 class="hero__title">「とりあえず」作るなら、</h1>
+            
+            <div class="price-box">
+                <div style="font-size:1.2rem; margin-bottom:0.5rem; font-weight:bold;">Webサイト制作 標準パッケージ</div>
+                <div class="price-val">50,000<span>(税込)</span></div>
+            </div>
+            
+            <p style="font-size:1.2rem; font-weight:500;">対面ヒアリング × 阪大工学部の技術力。<br>文章作成もサーバー設定も、すべて丸投げで完成。</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="ceo-section">
+            <div class="ceo-visual">
+                <img src="https://via.placeholder.com/350x500/f0f0f0?text=Your+CEO+Photo" alt="H.N" class="ceo-img">
+                </div>
+            <div class="ceo-content">
+                <span class="ceo-badge">REPRESENTATIVE</span>
+                <div class="ceo-header">
+                    <div class="ceo-name">H.N</div>
+                    <span class="ceo-role">代表取締役 CEO / Lead Engineer</span>
+                    <span class="ceo-univ">2025年 大阪大学 工学部 応用理工学科 卒業予定</span>
+                </div>
+                <div class="ceo-msg">
+                    <p><strong>「顔の見える距離で、技術を届けたい」</strong></p>
+                    <p>Web制作業界は今、「高額なコンサル」か「顔も見えない格安業者」の二極化が進んでいます。しかし、本当に必要なのは「安心して任せられる、身近なプロフェッショナル」ではないでしょうか。</p>
+                    <p>私たちは大阪大学工学部でシステムと論理を学ぶ学生チームです。工学的なアプローチで制作工程を効率化することで、コストを抑えつつ、対面でのコミュニケーションという「人」の部分に時間を割くモデルを実現しました。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card"><div class="feature-title" style="font-size:1.2rem;">🤝 対面ヒアリング重視</div><div class="feature-text">格安制作にありがちな「チャットのみ」は行いません。大阪・兵庫エリアなら直接お伺いし、熱量をそのまま反映します。</div></div>
+            <div class="feature-card"><div class="feature-title" style="font-size:1.2rem;">📝 文章・構成もお任せ</div><div class="feature-text">「何を書けばいいかわからない」でも大丈夫です。ヒアリングを元に、論理的で伝わる文章を私たちが作成します。</div></div>
+            <div class="feature-card"><div class="feature-title" style="font-size:1.2rem;">🎁 安心の売り切り型</div><div class="feature-text">完成後の月額管理費は0円。納品時にすべての権限をお渡ししますので、ご自身で自由に運用いただけます。</div></div>
+        </div>
+
+        <h2 class="section-header">5万円パッケージ内容</h2>
+        <table class="plan-table">
+            <tr><th>ページ構成</th><td><span class="check">✔</span>TOP + 下層3ページ程度（会社概要・事業案内等）</td></tr>
+            <tr><th>機能実装</th><td><span class="check">✔</span>お問い合わせフォーム、スマホ対応（レスポンシブ）</td></tr>
+            <tr><th>原稿作成</th><td><span class="check">✔</span><strong>当社にてライティング代行</strong>（丸投げOK）</td></tr>
+            <tr><th>インフラ</th><td><span class="check">✔</span>ドメイン・サーバー取得サポート・設定代行</td></tr>
+        </table>
+
+        <h2 class="section-header">納品までの流れ</h2>
+        <div class="flow-container">
+            <div class="flow-card">
+                <div class="flow-num">01</div>
+                <div class="flow-title-box">お問い合わせ</div>
+                <div class="flow-desc-box">フォームより<br>ご連絡ください</div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">02</div>
+                <div class="flow-title-box">対面ヒアリング</div>
+                <div class="flow-desc-box">大阪近郊にて<br>直接伺います</div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">03</div>
+                <div class="flow-title-box">ご入金・着手</div>
+                <div class="flow-desc-box">銀行振込(前払い)<br>にて開始</div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">04</div>
+                <div class="flow-title-box">制作・確認</div>
+                <div class="flow-desc-box">最短1週間で<br>デモを確認</div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">05</div>
+                <div class="flow-title-box">納品</div>
+                <div class="flow-desc-box">サーバーへ<br>アップし完了</div>
+            </div>
+        </div>
+
+        <br><br>
+
+        <h2 class="section-header" id="members">Engineering Team</h2>
+        <div class="members-grid">
+            <div class="member-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="member-img" alt="田中">
+                <div class="member-name">田中 健太</div><span class="member-role">Frontend</span>
+            </div>
+            <div class="member-card">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" class="member-img" alt="佐藤">
+                <div class="member-name">佐藤 翔</div><span class="member-role">Backend</span>
+            </div>
+            <div class="member-card">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="member-img" alt="鈴木">
+                <div class="member-name">鈴木 玲奈</div><span class="member-role">UI Design</span>
+            </div>
+            <div class="member-card">
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" class="member-img" alt="高橋">
+                <div class="member-name">高橋 大輔</div><span class="member-role">Infra</span>
+            </div>
+        </div>
+
+        <br><br>
+
+        <div id="cta" class="cta-section">
+            <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem;">まずは「対面」でお話ししませんか？</h2>
+            <p style="font-size: 1.1rem;">売り込みは致しません。あなたのビジネスにHPが必要かどうか、工学的な視点で診断します。</p>
+            <a href="https://docs.google.com/forms/d/e/xxxxx/viewform" class="cta-btn" target="_blank">無料相談・制作依頼はこちら</a>
+        </div>
+
+        <footer style="text-align: center; padding: 3rem 0; color: #999; font-size: 0.75rem; border-top: 1px solid #eee; margin-top: 3rem;">
+            &copy; 2025 guidetech Inc. All Rights Reserved.
+        </footer>
+    </div>
+</body>
+</html>
